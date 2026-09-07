@@ -1,0 +1,109 @@
+{
+  "config": {
+    "atol": 0.001,
+    "matmul_size": 4096,
+    "n_trials": 5,
+    "n_warmup": 2,
+    "rtol": 0.001,
+    "seed": 1337,
+    "smoke_size": 8
+  },
+  "device_info": {
+    "accelerator": "apple-metal",
+    "arch": "arm64",
+    "backend": "mlx",
+    "chip": "Apple M4 Pro",
+    "cpu_cores_logical": 12,
+    "cpu_cores_physical": 12,
+    "cuda_available": false,
+    "cuda_device_name": null,
+    "cuda_version": null,
+    "device": "mps",
+    "is_apple_silicon": true,
+    "mac_version": "26.3.1",
+    "mlx_available": true,
+    "mlx_version": "0.29.4",
+    "mps_available": true,
+    "mps_built": true,
+    "os": "Darwin",
+    "os_release": "25.3.0",
+    "python_version": "3.12.14",
+    "torch_available": true,
+    "torch_version": "2.9.1",
+    "total_ram_gb": 24.0,
+    "unified_memory": true
+  },
+  "duration_seconds": 2.453997,
+  "experiment": "verify_gpu",
+  "provenance": {
+    "code_files": {
+      "config/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "config/device.py": "1755cc45bb6cc8e0ab3ec5a90ddcdfc493bd3c21f8330286f7cf6cca9e486916",
+      "config/provenance.py": "3085ec4c2fe7de542b4b5da0b2032c273661ff3158fc9039d45e2966b88120a2",
+      "scripts/verify_gpu.py": "a294170c6bc3e4d2552fd2d40dc0bfe7519786cf136127fc00c0427e33b3a7eb"
+    },
+    "code_fingerprint": "acf5e84c3891cf2f",
+    "environment_lock_hash": "1c5dfe3dd2cf650a",
+    "git_commit": null,
+    "git_dirty": null,
+    "is_git_repo": false,
+    "n_code_files": 4
+  },
+  "python": "3.12.14",
+  "results": {
+    "all_passed": true,
+    "checks": [
+      {
+        "name": "torch: small tensor on device",
+        "passed": true
+      },
+      {
+        "name": "torch: GPU matches CPU float32",
+        "passed": true
+      },
+      {
+        "name": "torch: GPU matches float64 reference",
+        "passed": true
+      },
+      {
+        "name": "torch: mps faster than cpu",
+        "passed": true
+      },
+      {
+        "name": "mlx: GPU matches NumPy float32",
+        "passed": true
+      },
+      {
+        "name": "mlx: GPU matches float64 reference",
+        "passed": true
+      }
+    ],
+    "mlx": {
+      "available": true,
+      "bit_identical_to_numpy": true,
+      "framework": "mlx",
+      "gpu_gflops": 3842.0872628495667,
+      "gpu_seconds": 0.035771950002526864,
+      "max_abs_error_vs_f64": 0.0010223388671875,
+      "max_abs_error_vs_numpy_f32": 0.0,
+      "numerics_agree": true,
+      "version": "0.29.4"
+    },
+    "torch": {
+      "bit_identical_to_cpu": true,
+      "cpu_gflops": 2156.7232933525934,
+      "cpu_seconds": 0.0637258167960681,
+      "device": "mps",
+      "framework": "torch",
+      "gpu_gflops": 4523.487049385112,
+      "gpu_seconds": 0.030383408191846685,
+      "max_abs_error_vs_cpu_f32": 0.0,
+      "max_abs_error_vs_cpu_f64": 0.001068115234375,
+      "numerics_agree": true,
+      "smoke_test_passed": true,
+      "speedup": 2.097388692989642
+    }
+  },
+  "seed": 1337,
+  "timestamp_utc": "2026-09-07T22:02:30.466431+00:00"
+}

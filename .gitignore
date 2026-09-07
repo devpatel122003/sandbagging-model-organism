@@ -1,0 +1,36 @@
+# --- Environment -----------------------------------------------------------
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# --- Gitignored per CLAUDE.md rule 6 ---------------------------------------
+# These must be REGENERABLE from code plus a recorded seed. If something in
+# here cannot be regenerated, that is a bug, not a reason to commit it.
+# NOTE: these use `dir/*` rather than `dir/`. Git cannot un-ignore a file
+# inside an ignored *directory*, so `data/` + `!data/.gitkeep` silently fails
+# and the folder vanishes from a fresh clone.
+data/*
+models/*
+
+# Keep the directories themselves in the repo, so a clone has the structure.
+!data/.gitkeep
+!models/.gitkeep
+
+# --- Logs ------------------------------------------------------------------
+logs/*
+!logs/.gitkeep
+
+# NOTE: results/ and figures/ are deliberately NOT ignored. Results are the
+# record of what happened and must be committed.
+
+# --- Model / dataset caches ------------------------------------------------
+.cache/
+*.safetensors
+*.gguf
+*.bin
+
+# --- OS / editor -----------------------------------------------------------
+.DS_Store
+.vscode/
+.idea/

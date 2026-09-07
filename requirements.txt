@@ -1,0 +1,25 @@
+# Environment for: Apple Silicon (M4 Pro), macOS, Metal/MPS backend.
+# Regenerate the env with:  bash scripts/setup_env.sh
+# See docs/01-setup.md for the reasoning behind each pin.
+#
+# NOTE: This file is Apple-Silicon-specific. On an NVIDIA machine you would
+# drop mlx/mlx-lm, add peft + bitsandbytes, and install the CUDA-matched
+# torch wheel from the PyTorch index. See docs/01-setup.md.
+
+# --- Apple Silicon native ML framework (Metal) ---
+mlx>=0.29,<0.30
+mlx-lm>=0.28,<0.29
+
+# --- PyTorch (uses the "mps" backend on Apple Silicon) ---
+torch>=2.8,<2.10
+
+# --- Hugging Face stack ---
+transformers>=4.56,<5
+datasets>=4.0,<5
+huggingface-hub>=0.34
+
+# --- Classical ML / data / plotting ---
+scikit-learn>=1.7,<2
+matplotlib>=3.10,<4
+pandas>=2.3,<3
+numpy>=2.1,<3
